@@ -1,0 +1,19 @@
+{
+  "name": "pages",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "prepare-site": "node publish.cjs",
+    "build": "node build.cjs",
+    "dev": "node dev.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@vscode/markdown-it-katex": "^1.1.2",
+    "katex": "^0.16.47",
+    "markdown-it": "^14.3.0"
+  },
+  "private": true
+}

@@ -1,0 +1,24 @@
+<div id="lab">{{diagram}}<label for="shift">Probability moved from A to B (percentage points)</label><input id="shift" type="range" min="0" max="1" value="1" step=".1"><output aria-live="polite"></output></div>
+<script>
+{
+const lab=document.getElementById('lab'), input=lab.querySelector('input'), svg=lab.querySelector('svg');
+const paths=svg.querySelectorAll('.trace path'), dots=svg.querySelectorAll('circle'), pct=svg.querySelectorAll('g[font-size="15"] text'), tags=svg.querySelectorAll('g[font-size="17"] text');
+function draw(){
+ const v=+input.value, x=56+112*v, y=224-x;
+ [x,y].forEach((h,i)=>{
+  paths[i].setAttribute('d','M75 '+(i?168:56)+'L285 '+h);
+  dots[i?3:1].setAttribute('cy',h);
+  tags[i?3:1].setAttribute('y',h+(h>112?18:-6));
+ });
+ const a=(50.5-v).toFixed(1), b=(49.5+v).toFixed(1);
+ pct[2].textContent='A '+a+'%';pct[3].textContent='B '+b+'%';
+ for(let i of [2,3]){pct[i].setAttribute('font-size',13);pct[i].setAttribute('x',323)}
+ for(let el of svg.querySelectorAll('g[stroke="#706b63"],text[x="196"]'))el.style.opacity=v===1?1:0;
+ tags[1].style.opacity=tags[3].style.opacity=v===.5?0:1;
+ svg.lastElementChild.textContent=v===.5?'The two answers tie.':v>.5?'B takes the lead.':'A stays ahead.';
+ svg.setAttribute('aria-label','A '+a+'%, B '+b+'% after patching');
+ lab.querySelector('output').textContent=v.toFixed(1)+' pp   ·   A '+a+'%   ·   B '+b+'%   ·   TV '+(v/100).toFixed(3);
+}
+input.oninput=draw;draw();
+}
+</script>
